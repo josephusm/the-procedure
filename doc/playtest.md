@@ -203,15 +203,14 @@ General praise is not a release verdict. Unexplained discomfort is not a demonst
 ## Suggested feedback format
 
 Short version:
-- **Strongest part:** ...
-- **Weakest part:** ...
-- **Moment it turned for me:** ...
-- **Case that felt weakest:** ...
-- **Did the ending land?** yes / partly / no
-- **Release-ready after polish?** yes / close / not yet
+- **Account of play:** paste your first notes unchanged, if you wrote them before the questions. Otherwise describe what you remember now and say these questions were already read; do not reconstruct an uncued first account afterward.
+- **Context, if known (optional):** version, device, how far you got, and prior play or design/diagnostic exposure.
+- **Later interpretation or suggested fix (optional):** add it separately; do not rewrite the account above to match it.
+
+An unfinished run, uncertainty, or discomfort you cannot locate is enough to report. No weakest case, ending verdict, or release-readiness vote is required.
 
 Long version:
-Write freeform notes after the run, then answer the sections above only if needed.
+Keep the original account and later topic-cued or named answers separate. Answer the sections above only if useful; do not replace the first notes with what the checklist taught you to notice.
 
 ---
 
