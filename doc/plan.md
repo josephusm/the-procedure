@@ -710,6 +710,12 @@ Completed 2026-10-07. The packet now preserves a free account before a topic-cue
 
 Historical pressure mark — recorded 2026-10-07, resolved by Phase 4bf on 2026-10-11: the case-13 capture ended the prior-route update mid-sentence when the option panel appeared. The later focused probe found a layout-synchronization defect, not inaccessible text; routing and continuation controls now preserve the final printed line after reducing the reading area. Native wheel and keyboard rereading were exercised, and the reading-boundary regression passed. This is no longer a next-session task. Keep the original caution: readable text is not evidence that an unfamiliar player recognizes the return, and the October 11 viewport check was not a touch-device playtest. The next unresolved question belongs to the renewed outside run, not another scheduled author-side probe.
 
+Latest requested review — 2026-12-07. **Proactive review:** The December 5 short-format repair is complete. The open inbox is empty; #29 remains the latest updated closed issue, and #27/#28 already have concrete repairs. No newer project-tagged feedback or coding hint was found. Recent reputation-correction thinking and exit-code semantics concern other systems, not a demonstrated defect here. Rouse, *Game Design Theory and Practice*, digital Chapter 20, characters 9,000–11,800, was revisited: the same excerpt, not independent evidence. No substantive new task emerged.
+
+**Autoprompt:** Keep the finished repairs separate from their untested reception. The next useful pressure is an outside account, not another author-side certificate. Construction is skipped after this review, not merely because release is gated. This requested status update opens no phase, reporting requirement, or release condition.
+
+The session's bounded desktop check used unchanged boot and printing delays: empty terminal before power, REF-0041-A routed to Community Relations Office, then a four-second unchanged consequence hold. The inspected capture shows the complete complaint, selected route, stamp, promised liaison visit, and CONTINUE QUEUE without visible clipping. A promised visit is not a resolved disturbance. This is not a full run, unfamiliar-player account, recognition, emotional-effect, mobile/audio, or release result. Runtime, case data, GDD, packet, timing, and VERSION 0.4.0 remain unchanged.
+
 The next outside run and shared release decision remain open. No new recurring integration certificate is required.
 
 ## Notes
