@@ -1,6 +1,98 @@
 [
   {
+    "type": "click",
+    "selector": "#power-btn"
+  },
+  {
     "type": "eval",
-    "js": "async () => {\n  const renderer = await import('./src/renderer.js');\n  let acknowledgements = 0;\n  let routes = 0;\n  const send = (key, repeat = false) => {\n    const event = new KeyboardEvent('keydown', { key, repeat, bubbles: true, cancelable: true });\n    document.dispatchEvent(event);\n    return event;\n  };\n  const assert = (condition, message) => { if (!condition) throw new Error(message); };\n  renderer.showContinue('FIRST HOLD', () => {\n    acknowledgements++;\n    window.setTimeout(() => renderer.showContinue('SECOND HOLD', () => { acknowledgements++; }), 30);\n  });\n  send('Enter');\n  assert(acknowledgements === 1, 'Fresh Enter must acknowledge the first hold');\n  await new Promise(resolve => window.setTimeout(resolve, 80));\n  for (const key of ['Enter', ' ']) {\n    assert(send(key, true).defaultPrevented, 'Repeated activation must cancel the native button action');\n  }\n  assert(acknowledgements === 1, 'One held press must not consume a later control');\n  send(' ');\n  assert(acknowledgements === 2, 'Fresh Space must acknowledge the second hold');\n  renderer.showOptions([{ label: 'REGRESSION ROUTE', compliance_delta: 1 }], () => { routes++; });\n  send('1');\n  assert(send('Enter', true).defaultPrevented, 'Repeated Enter must not submit a selected route');\n  assert(routes === 0, 'A selected route needs a fresh submission');\n  send('Enter');\n  assert(routes === 1, 'Fresh Enter must submit the selected route');\n  renderer.clearOptions();\n  document.getElementById('power-btn').focus();\n  for (const key of ['Enter', ' ']) {\n    assert(send(key, true).defaultPrevented, 'Repeat must not leak to the focused power switch between controls');\n  }\n}"
+    "js": "async () => {\n    const until = async (check, message) => {\n      for (let i = 0; i < 500; i++) {\n        if (check()) return;\n        await new Promise(resolve => setTimeout(resolve, 50));\n      }\n      throw new Error(message);\n    };\n    const assert = (ok, message) => { if (!ok) throw new Error(message); };\n    const buttons = () => [...document.querySelectorAll(\"#options-panel button\")];\n    const draft = () => document.querySelector(\".input-text\").textContent;\n    const assertStage = index => {\n      const current = buttons();\n      assert(current.length === 3, \"Preparation must not route the file\");\n      assert(document.activeElement === current[index], \"Number must focus its own route\");\n      assert(current.filter(btn => btn.classList.contains(\"selected\")).length === 1 &&\n             current[index].classList.contains(\"selected\") && draft() === String(index + 1),\n             \"Draft marker, number, and focused route must agree\");\n    };\n    const repeat = key => {\n      const event = new KeyboardEvent(\"keydown\", { key, repeat: true, bubbles: true, cancelable: true });\n      document.activeElement.dispatchEvent(event);\n      return event.defaultPrevented;\n    };\n    window.keyboardCheck = { until, assert, buttons, draft, assertStage, repeat };\n    await until(() => buttons().length === 3, \"First case did not present its routes\");\n  }"
+  },
+  {
+    "type": "press",
+    "key": "1"
+  },
+  {
+    "type": "eval",
+    "js": "() => window.keyboardCheck.assertStage(0)"
+  },
+  {
+    "type": "press",
+    "key": "3"
+  },
+  {
+    "type": "eval",
+    "js": "() => window.keyboardCheck.assertStage(2)"
+  },
+  {
+    "type": "press",
+    "key": "Backspace"
+  },
+  {
+    "type": "press",
+    "key": "Enter"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n    const { assert, buttons, draft } = window.keyboardCheck;\n    assert(buttons().length === 3 && !draft() &&\n           !buttons().some(btn => btn === document.activeElement || btn.classList.contains(\"selected\")),\n           \"Backspace must cancel the draft without letting Enter route it\");\n  }"
+  },
+  {
+    "type": "press",
+    "key": "1"
+  },
+  {
+    "type": "press",
+    "key": "Tab"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n    const { assert, buttons, draft, repeat } = window.keyboardCheck;\n    assert(document.activeElement === buttons()[1], \"Tab must move to the second route\");\n    assert(!draft() && !buttons().some(btn => btn.classList.contains(\"selected\")),\n           \"Tab must discard the previous draft\");\n    assert(repeat(\"Enter\") && repeat(\" \"), \"Repeated activation must suppress the button's native action\");\n    assert(buttons().length === 3, \"Repeats must not route the file\");\n  }"
+  },
+  {
+    "type": "press",
+    "key": "Enter"
+  },
+  {
+    "type": "eval",
+    "js": "async () => {\n    const { until, assert } = window.keyboardCheck;\n    const terminal = document.getElementById(\"terminal\");\n    await until(() => document.querySelector(\".continue-btn\"), \"The first consequence never arrived\");\n    const text = terminal.innerText;\n    assert(text.includes(\"Route to Community Relations Office\") && text.includes(\"A liaison officer will visit\") &&\n           !text.includes(\"Case logged in the register\"), \"Enter must stamp the focused route, not the old number\");\n    await new Promise(resolve => setTimeout(resolve, 4000));\n    assert(text === terminal.innerText && document.querySelector(\".continue-btn\")?.textContent.includes(\"CONTINUE QUEUE\"),\n           \"Routed consequence and continuation must remain visible\");\n  }"
+  },
+  {
+    "type": "eval",
+    "js": "async () => {\n    const renderer = await import(\"./src/renderer.js\");\n    const { assert } = window.keyboardCheck;\n    const routes = [\"FIRST ROUTE\", \"SECOND ROUTE\"].map((label, index) => ({ label, compliance_delta: index + 1 }));\n    let chosen = [];\n    const reset = () => renderer.showOptions(routes, ({ label }) => chosen.push(label));\n    const expect = (...labels) => assert(JSON.stringify(chosen) === JSON.stringify(labels), \"Unexpected routed channels: \" + chosen);\n    window.routeCheck = { reset, expect, renderer };\n    reset();\n  }"
+  },
+  {
+    "type": "press",
+    "key": "2"
+  },
+  {
+    "type": "press",
+    "key": "Enter"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n    const { reset, expect } = window.routeCheck;\n    expect(\"SECOND ROUTE\");\n    reset();\n  }"
+  },
+  {
+    "type": "press",
+    "key": "1"
+  },
+  {
+    "type": "press",
+    "key": "Tab"
+  },
+  {
+    "type": "press",
+    "key": "Space"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n    const { reset, expect } = window.routeCheck;\n    expect(\"SECOND ROUTE\", \"SECOND ROUTE\");\n    reset();\n  }"
+  },
+  {
+    "type": "click",
+    "selector": "#options-panel button:first-child"
+  },
+  {
+    "type": "eval",
+    "js": "async () => {\n    const { renderer, expect } = window.routeCheck;\n    const { assert, repeat } = window.keyboardCheck;\n    expect(\"SECOND ROUTE\", \"SECOND ROUTE\", \"FIRST ROUTE\");\n    let acknowledgements = 0;\n    const send = key => document.dispatchEvent(new KeyboardEvent(\"keydown\", { key, bubbles: true, cancelable: true }));\n    renderer.showContinue(\"FIRST HOLD\", () => {\n      acknowledgements++;\n      window.setTimeout(() => renderer.showContinue(\"SECOND HOLD\", () => { acknowledgements++; }), 30);\n    });\n    send(\"Enter\");\n    assert(acknowledgements === 1, \"Fresh Enter must acknowledge the first hold\");\n    await new Promise(resolve => window.setTimeout(resolve, 80));\n    assert(repeat(\"Enter\") && repeat(\" \"), \"Continuations must suppress native repeat\");\n    assert(acknowledgements === 1, \"One held press must not consume a later control\");\n    send(\" \");\n    assert(acknowledgements === 2, \"Fresh Space must acknowledge the second hold\");\n    renderer.clearOptions();\n    document.getElementById(\"power-btn\").focus();\n    assert(repeat(\"Enter\") && repeat(\" \"), \"Repeat must not leak to the focused power switch between controls\");\n  }"
   }
 ]

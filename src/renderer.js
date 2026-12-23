@@ -16,7 +16,6 @@ const DEFAULT_TIMING = {
 let timing = { ...DEFAULT_TIMING };
 
 let activeCallback = null;
-let activeOptions = [];
 let continueCallback = null;
 let aborted = false;
 
@@ -39,34 +38,24 @@ document.addEventListener('keydown', (e) => {
   if (!activeCallback) return;
 
   if (e.key >= '1' && e.key <= '9') {
-    const idx = parseInt(e.key) - 1;
-    if (idx < activeOptions.length) {
+    const idx = Number(e.key) - 1;
+    const btn = optionsPanel.children[idx];
+    if (btn) {
+      // Stage the number on the same button that owns native Enter/Space.
+      btn.focus({ preventScroll: true });
+      btn.classList.add('selected');
       inputText.textContent = e.key;
-      // Highlight the matching option
-      document.querySelectorAll('.option-btn').forEach((btn, i) => {
-        btn.classList.toggle('selected', i === idx);
-      });
     }
-  } else if (e.key === 'Backspace') {
-    inputText.textContent = '';
-    document.querySelectorAll('.option-btn').forEach(btn => {
-      btn.classList.remove('selected');
-    });
-  } else if (e.key === 'Enter') {
-    const val = inputText.textContent.trim();
-    if (val === '') return;
-    const idx = parseInt(val) - 1;
-    if (idx >= 0 && idx < activeOptions.length) {
-      submit(idx);
-    }
+  } else if (e.key === 'Backspace' && inputText.textContent) {
+    e.preventDefault();
+    document.activeElement.blur();
   }
 });
 
-function submit(idx) {
+function submit(opt, idx) {
   const cb = activeCallback;
-  const opt = activeOptions[idx];
+  if (!cb) return;
   activeCallback = null;
-  activeOptions = [];
   inputText.textContent = '';
   disableOptions();
   cb(opt, idx);
@@ -141,23 +130,23 @@ export function clear() {
 export function clearOptions() {
   optionsPanel.innerHTML = '';
   activeCallback = null;
-  activeOptions = [];
   continueCallback = null;
   inputText.textContent = '';
 }
 
 export function showOptions(options, callback) {
   clearOptions();
-  activeOptions = options;
   activeCallback = callback;
 
   options.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'option-btn';
     btn.textContent = `[${i + 1}]  ${opt.label}`;
-    btn.addEventListener('click', () => {
-      submit(i);
+    btn.addEventListener('blur', () => {
+      btn.classList.remove('selected');
+      inputText.textContent = '';
     });
+    btn.addEventListener('click', () => submit(opt, i));
     optionsPanel.appendChild(btn);
   });
 

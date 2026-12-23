@@ -105,14 +105,14 @@ The cursor blinks. Nothing else moves.
 - `printBlock(lines)` — print multiple lines sequentially
 - `setTimingProfile(profile)` — adjust character / line pacing for the current procedural tone
 - `clear()` — clear the terminal
-- `showOptions(options, callback)` — render routing buttons, call callback on selection
+- `showOptions(options, callback)` — render routing buttons. Digits stage and focus a route; the focused button's native activation (Enter/Space) or a click calls the route callback. Blur clears the draft; Backspace cancels it by dropping focus. The renderer does not submit a second route from the typed number.
 - `showContinue(label, callback)` — render one explicit continuation control; a fresh Enter/Space press mirrors the button. Repeated keydowns are ignored and their native button activation is prevented, so one held press cannot consume a later control.
 
 The renderer timing is not globally fixed. The engine can tighten or relax the terminal cadence based on the current procedural tone, so the machine gradually becomes terser as compliance rises.
 
 `showOptions` and `showContinue` scroll to the final printed line **after** inserting their controls. The control panel changes the terminal's flex height; a scroll position computed before that change can clip the record at precisely the point where it becomes actionable. This is a one-time layout synchronization, not a bottom lock: wheel and native keyboard rereading remain free while the controls wait.
 
-Renderer browser regressions are kept in `tests/reading-boundary.json` (real merged-history case data, one to three routing controls, continuation layout, stable rereading) and `tests/keyboard-continuation.json` (fresh acknowledgements and suppressed auto-repeat). With a local preview server running, each action file can be passed to `dev_preview.py interact --actions-file <path>`. These fixtures test presentation and controls; they are not cold-player recognition tests.
+Renderer browser regressions are kept in `tests/reading-boundary.json` (real merged-history case data, one to three routing controls, continuation layout, stable rereading) and `tests/keyboard-continuation.json` (first-case routing with real key presses, draft and native activation checks, fresh acknowledgements, and suppressed auto-repeat). With a local preview server running, each action file can be passed to `dev_preview.py interact --actions-file <path>`. These fixtures test presentation and controls; they are not cold-player recognition tests.
 
 ## Audio
 

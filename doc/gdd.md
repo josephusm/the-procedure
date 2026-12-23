@@ -35,6 +35,8 @@ Reading space is part of that boundary. When routing or continuation controls ap
 
 One physical key press permits one acknowledgement. Keyboard auto-repeat is not a fresh gesture and must not dismiss a control that appears later, whether it clears a consequence, begins a shift, or completes the final record. Repeated Enter/Space must also suppress native button activation; a focused power switch is not a back door around the reading hold. The next screen waits for a released and freshly pressed key, or its own deliberate click.
 
+A route button owns its own activation. Typing a number moves focus to that channel and stages it without stamping the file. Leaving the button clears the draft; Backspace cancels it without routing. Fresh Enter or Space activates the focused channel, even if a different number was typed earlier. The machine is allowed to narrow the channels it offers. It is not allowed to take an old draft for the operator's current choice.
+
 ### Routing options
 Options are always formally correct. There is no wrong answer — there is only the *more correct* channel. The player is never penalized for choosing "wrong"; compliance simply rises faster on certain choices.
 
