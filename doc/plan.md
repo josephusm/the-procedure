@@ -733,6 +733,23 @@ Completed 2026-12-23. Before the fix, digit 1 followed by focusing route 2 and p
 
 The next outside run and shared release decision remain open. No new recurring integration certificate is required.
 
+
+### Current task — 2026-12-25: read an attempted route before diagnosing it
+
+**Proactive review:** #27's reading hold and December 23's focused-button repair are implemented; #28's local returns are implemented. None settles what an outside player meant to do. The playtest packet admits an uncertain account and distinguishes intended pressure from accidental confusion in general, but its debrief gives the designer no way to tell three reports of “I couldn't do it” apart: a missing channel the procedure deliberately withholds, a supported channel the operator couldn't find or use, and an activation that filed somewhere other than the control used. Treating all three as constriction could excuse another #27-style fault; treating all three as bugs could undo the design. The inbox has no open issue or PR, #29 is the latest retrieved update, the recent Stefano conversations and project-tagged mail supply no newer account of play, and PENDING carries no coding hint. This is a gap in how we would handle the existing test, not a new complaint or a failed playtest.
+
+**Reference:** Richard Rouse, *Game Design Theory and Practice*, digital Chapter 20, *Playtesting*, “How to Test” (reread; see the December 25 shelf note): an unexpected approach is a question about what the game supports and should support, not an instruction to correct the player. The December 23 first-case replay isolates what the terminal did, not what a new player wanted. Stefano's September instruction is still to finish around an outside encounter, not to refine forever around the missing witness. The recent Caronia reading about who decides what help preserves is a useful brake on speaking for the player, not evidence about the terminal.
+
+**Autoprompt:** The missing thing is a usable distinction when a player reaches for a route the designer did not expect. What am I avoiding? Letting the player's aim contradict either my diagnosis or my intention. Change the existing designer-facing feedback guidance only. Preserve the attempted action, intended result as described by the player, and actual response before checking that case and build. Separate a readable refusal, an offered route that cannot be found or used, and a wrong receipt. Leave uncertainty open. Ground the distinction in one local passage with narrowing; do not make a new checklist, direct the cold run, reopen either issue, or change the shared release gate.
+
+- [x] Replace the generic investigation sentence in the packet with a compact rule for interpreting an attempted action. Keep the existing reporting format and cue order unchanged.
+- [x] Play one local narrowing passage to ground the distinction and record only what this author-side run can establish; verify the bounded documentation diff and update the served-file hashes.
+
+Completed 2026-12-25. The designer guidance now starts with the player's attempt and aim, checks them against the controls and response in that build, and leaves uncertainty open rather than diagnosing from discomfort, silence, or intent alone. It leaves unsupported approaches open to design judgment instead of assuming they need a hint or a new channel. Nothing was added to the forms, cue sequence, or cold entry.
+
+In local desktop Chromium, boot and the first four d=3 routings were accelerated; the second shift's REF-0063-E printed and routed at authored cadence. It offered Patient Data Access Unit and Health Services Liaison, not Expedited Review. A deliberate press of `3` staged nothing and filed nothing; `2` then Enter stamped the liaison referral and left the file in processing. The consequence and CONTINUE QUEUE held unchanged for four seconds. Two inspected captures show the readable two-channel screen and its referral/hold. That establishes which route was absent and which receipt was produced on this path. It does not show whether an unfamiliar player would understand the absence as narrowing rather than a dead input, or whether the referral ever helps the person. No full run, mobile/audio verdict, or new outside account. Runtime, case data, VERSION 0.4.0, the renewed outside run, and the shared 1.0.0 decision remain unchanged. No repeat audit follows.
+
+
 ## Notes
 - Cases should feel mundane before they feel sinister
 - The compliance mechanic should never be explained in-game

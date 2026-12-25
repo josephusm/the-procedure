@@ -194,7 +194,9 @@ Less specific, still admissible:
 - "I felt uneasy and do not know whether that was the point."
 - "I stopped before the ending."
 
-Those are accounts of play, not diagnoses. Keep the words as given; add context only if you remember it. The designer must investigate whether a reported feeling comes from intended pressure, accidental confusion, or something else. A suggested cause or fix is a separate hypothesis, even when several reports converge. Neither "the game is meant to be uncomfortable" nor "the player disliked it" settles that question.
+Those are accounts of play, not diagnoses. Keep the words as given; add context only if you remember it. A suggested cause or fix is a separate hypothesis, even when several reports converge.
+
+For the designer: if someone reaches for an unexpected action, don't supply a command or a motive. After their account, ask what they tried and hoped would happen, if that isn't already clear. Check what that case and build actually offered and did. A channel the player understood was withheld is not the same as an offered channel they couldn't find or use. A receipt for a different control is a fault, not the machine tightening its grip. If the record doesn't tell those apart, leave the diagnosis open. An unsupported idea can still be worth supporting; first ask what it would let the operator do, not how to coach them past it.
 
 General praise is not a release verdict. Unexplained discomfort is not a demonstrated defect, but it is not an invalid report either.
 
