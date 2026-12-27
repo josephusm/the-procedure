@@ -105,7 +105,7 @@ The cursor blinks. Nothing else moves.
 - `printBlock(lines)` — print multiple lines sequentially
 - `setTimingProfile(profile)` — adjust character / line pacing for the current procedural tone
 - `clear()` — clear the terminal
-- `showOptions(options, callback)` — render routing buttons. Digits stage and focus a route; the focused button's native activation (Enter/Space) or a click calls the route callback. Blur clears the draft; Backspace cancels it by dropping focus. The renderer does not submit a second route from the typed number.
+- `showOptions(options, callback)` — render routing buttons. Digits stage and focus a route; the focused button's native activation (Enter/Space) or a click calls the route callback. Blur clears the draft; Backspace cancels it by dropping focus. The renderer does not submit a second route from the typed number. Unmapped route digits (1–3) get a prompt-local status while a route is selectable, with no case output or change to focus, draft, or callback. The status has its own live region and is cleared by a valid digit, Backspace, submission, or control replacement.
 - `showContinue(label, callback)` — render one explicit continuation control; a fresh Enter/Space press mirrors the button. Repeated keydowns are ignored and their native button activation is prevented, so one held press cannot consume a later control.
 
 The renderer timing is not globally fixed. The engine can tighten or relax the terminal cadence based on the current procedural tone, so the machine gradually becomes terser as compliance rises.

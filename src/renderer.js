@@ -7,6 +7,7 @@ const optionsPanel = document.getElementById('options-panel');
 const dateDisplay = document.getElementById('date-display');
 const inputLine = document.getElementById('input-line');
 const inputText = inputLine.querySelector('.input-text');
+const inputStatus = inputLine.querySelector('.input-status');
 
 const DEFAULT_TIMING = {
   charDelay: 12,
@@ -37,18 +38,22 @@ document.addEventListener('keydown', (e) => {
 
   if (!activeCallback) return;
 
-  if (e.key >= '1' && e.key <= '9') {
-    const idx = Number(e.key) - 1;
-    const btn = optionsPanel.children[idx];
-    if (btn) {
-      // Stage the number on the same button that owns native Enter/Space.
-      btn.focus({ preventScroll: true });
-      btn.classList.add('selected');
-      inputText.textContent = e.key;
+  if (/^[1-3]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.isComposing) {
+    const btn = optionsPanel.children[Number(e.key) - 1];
+    if (!btn) {
+      // Reply at the prompt, not in the case record. Nothing was filed.
+      inputStatus.textContent = 'NO ROUTE FOR KEY ' + e.key;
+      return;
     }
-  } else if (e.key === 'Backspace' && inputText.textContent) {
+    inputStatus.textContent = '';
+    // Stage the number on the same button that owns native Enter/Space.
+    btn.focus({ preventScroll: true });
+    btn.classList.add('selected');
+    inputText.textContent = e.key;
+  } else if (e.key === 'Backspace' && (inputText.textContent || inputStatus.textContent)) {
     e.preventDefault();
-    document.activeElement.blur();
+    inputStatus.textContent = '';
+    if (inputText.textContent) document.activeElement.blur();
   }
 });
 
@@ -57,6 +62,7 @@ function submit(opt, idx) {
   if (!cb) return;
   activeCallback = null;
   inputText.textContent = '';
+  inputStatus.textContent = '';
   disableOptions();
   cb(opt, idx);
 }
@@ -132,6 +138,7 @@ export function clearOptions() {
   activeCallback = null;
   continueCallback = null;
   inputText.textContent = '';
+  inputStatus.textContent = '';
 }
 
 export function showOptions(options, callback) {

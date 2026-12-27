@@ -37,6 +37,8 @@ One physical key press permits one acknowledgement. Keyboard auto-repeat is not 
 
 A route button owns its own activation. Typing a number moves focus to that channel and stages it without stamping the file. Leaving the button clears the draft; Backspace cancels it without routing. Fresh Enter or Space activates the focused channel, even if a different number was typed earlier. The machine is allowed to narrow the channels it offers. It is not allowed to take an old draft for the operator's current choice.
 
+If a numbered route key has no binding in the offered set, answer at the prompt, not in the case record. The reply acknowledges a key, not a received, pending, or rejected case. It does not expose a withheld route or explain narrowing, move focus, or change the current draft. The reply leaves with the next valid shortcut, cancellation, submission, or control change.
+
 ### Routing options
 Options are always formally correct. There is no wrong answer — there is only the *more correct* channel. The player is never penalized for choosing "wrong"; compliance simply rises faster on certain choices.
 

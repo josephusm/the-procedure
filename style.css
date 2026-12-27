@@ -291,6 +291,12 @@ html, body {
   color: var(--green);
 }
 
+#input-line .input-status {
+  margin-left: auto;
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
 #input-line .prompt {
   color: var(--green-dim);
   margin-right: 4px;

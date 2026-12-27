@@ -94,5 +94,45 @@
   {
     "type": "eval",
     "js": "async () => {\n    const { renderer, expect } = window.routeCheck;\n    const { assert, repeat } = window.keyboardCheck;\n    expect(\"SECOND ROUTE\", \"SECOND ROUTE\", \"FIRST ROUTE\");\n    let acknowledgements = 0;\n    const send = key => document.dispatchEvent(new KeyboardEvent(\"keydown\", { key, bubbles: true, cancelable: true }));\n    renderer.showContinue(\"FIRST HOLD\", () => {\n      acknowledgements++;\n      window.setTimeout(() => renderer.showContinue(\"SECOND HOLD\", () => { acknowledgements++; }), 30);\n    });\n    send(\"Enter\");\n    assert(acknowledgements === 1, \"Fresh Enter must acknowledge the first hold\");\n    await new Promise(resolve => window.setTimeout(resolve, 80));\n    assert(repeat(\"Enter\") && repeat(\" \"), \"Continuations must suppress native repeat\");\n    assert(acknowledgements === 1, \"One held press must not consume a later control\");\n    send(\" \");\n    assert(acknowledgements === 2, \"Fresh Space must acknowledge the second hold\");\n    renderer.clearOptions();\n    document.getElementById(\"power-btn\").focus();\n    assert(repeat(\"Enter\") && repeat(\" \"), \"Repeat must not leak to the focused power switch between controls\");\n  }"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n  const { renderer } = window.routeCheck;\n  const { assert, buttons, draft, repeat } = window.keyboardCheck;\n  const reply = () => document.querySelector('.input-status').textContent;\n  let filings = 0;\n  const open = () => renderer.showOptions([{ label: 'SOLE ROUTE' }], () => { filings++; });\n  const expectFilings = n => assert(filings === n, 'An unassigned key must not file a case');\n  window.unmappedCheck = { reply, open, expectFilings };\n  open();\n  repeat('2');\n  document.dispatchEvent(new KeyboardEvent('keydown', { key: '2', ctrlKey: true }));\n  assert(!reply() && !draft() && buttons().length === 1, 'Repeat and modified digits must not stage or reply');\n}"
+  },
+  {
+    "type": "press",
+    "key": "2"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n  const { assert, buttons, draft } = window.keyboardCheck;\n  const { reply, expectFilings } = window.unmappedCheck;\n  assert(reply() === 'NO ROUTE FOR KEY 2' && !draft() && document.activeElement !== buttons()[0], 'The missing slot must answer without focusing or staging the sole route');\n  expectFilings(0);\n}"
+  },
+  {
+    "type": "press",
+    "key": "Backspace"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n  const { assert, draft } = window.keyboardCheck;\n  const { reply, expectFilings } = window.unmappedCheck;\n  assert(!reply() && !draft(), 'Backspace must clear a reply even with no draft');\n  expectFilings(0);\n}"
+  },
+  {
+    "type": "press",
+    "key": "1"
+  },
+  {
+    "type": "press",
+    "key": "3"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n  const { assert, buttons, draft } = window.keyboardCheck;\n  const { reply, expectFilings } = window.unmappedCheck;\n  assert(reply() === 'NO ROUTE FOR KEY 3' && draft() === '1' && document.activeElement === buttons()[0] && buttons()[0].classList.contains('selected'), 'A negative reply must leave a valid draft alone');\n  expectFilings(0);\n}"
+  },
+  {
+    "type": "press",
+    "key": "Enter"
+  },
+  {
+    "type": "eval",
+    "js": "() => {\n  const { assert, draft } = window.keyboardCheck;\n  const { renderer } = window.routeCheck;\n  const { reply, expectFilings, open } = window.unmappedCheck;\n  assert(!reply() && !draft(), 'Submission must clear the reply and draft');\n  expectFilings(1);\n  open();\n  document.dispatchEvent(new KeyboardEvent('keydown', { key: '2' }));\n  assert(reply(), 'The current route set must answer');\n  renderer.showContinue('NEXT HOLD', () => { throw new Error('Digit acknowledged continuation'); });\n  document.dispatchEvent(new KeyboardEvent('keydown', { key: '2' }));\n  assert(!reply() && !draft(), 'The reply must not cross into continuation');\n  expectFilings(1);\n}"
   }
 ]
