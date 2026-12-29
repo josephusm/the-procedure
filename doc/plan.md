@@ -764,6 +764,21 @@ Completed 2026-12-27. A local Chromium playthrough used accelerated boot and fou
 The renewed outside run and shared 1.0.0 decision stay open. No new reporting prompt or change to the cases, thresholds, or cadence.
 
 
+### Current task — 2026-12-29: knowing what Enter does is not agreeing to do it
+
+**Proactive review:** The December 27 reply fixes silent input, not the operator's reading of it. In REF-0063-E a denial can sit beside a still-valid draft; the current debrief asks what the player hoped to do, but not what they believed a confirmation would do now. One operator can expect the draft to file and choose not to sign; another can believe the denial erased it. The same pause supports neither diagnosis. #27 and #28 are implemented, not evidence that the revised machine reads as intended. No newer outside gameplay account, open issue, PR, or coding hint surfaced; #29 is the latest issue update. Stefano's instruction to finish around an outside encounter still stands.
+
+**Autoprompt:** Repair the existing designer-facing debrief, not the machine. Keep the unprompted run and first account intact. If a player brings up a refused shortcut or a possible confirmation, recover what they expected the next gesture to do separately from why they made it, changed course, or stopped. Don't name the answer. If asking before the gesture on an optional replay, mark that evidence as prompted. No observed misunderstanding means no copy change, tutorial, reporting field, or new release condition.
+
+**Reference:** Schell, *The Art of Game Design*, chapter 25, “Good Games Are Created Through Playtesting” (digital chapter 27, consulted), distinguishes QA, usability, and the intended experience. Today's shelf reading applies that distinction to the consent question left open by the December 27 browser run. Neither source supplies a new player's answer.
+
+- [x] Amend only the existing designer guidance in the playtest packet; keep the player-facing cue order and short format untouched.
+- [x] Play the medical-file passage to check what the keys actually do, not what a new player would infer. Refresh and check the served-file hashes without changing runtime, VERSION, or the shared release decision.
+
+Completed 2026-12-29. The debrief now asks what the operator expected separately from why they acted or stopped, only when that episode comes up after the first account. It records an optional replay prompted before confirmation as prompted evidence; a missing episode or a forgotten expectation stays unknown. No extra field, first-run prompt, or test prerequisite.
+
+In local desktop Chromium, boot and four closing routes were accelerated; the medical file was played at authored cadence. The first probe had chosen by button position and missed the narrowed condition; the retry selected the actual closing channels. The two inspected captures show the second route still staged beside the refusal of key 3, then the liaison receipt after Enter. The file stayed in processing, and the consequence stayed on screen through a four-second hold. This checks what the machine did, not what a new player believed it would do or why anyone paused. The renewed outside run and shared 1.0.0 decision remain open. No runtime, case, pacing, or VERSION change.
+
 ## Notes
 - Cases should feel mundane before they feel sinister
 - The compliance mechanic should never be explained in-game
