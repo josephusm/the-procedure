@@ -13,9 +13,9 @@ This is not a generic QA checklist. The game already runs. The question now is w
 
 1. Open the game cold.
 2. Turn audio on.
-3. Play from power-on to final shutdown in one sitting.
+3. Aim for one sitting, from power-on to shutdown. It's fine to stop earlier.
 4. Do **not** optimize, reverse-engineer, or read the diagnostic sections below before playing. Route the cases the way that feels natural in the moment.
-5. After finishing, write down what you felt **before** trying to explain the design.
+5. When you stop, write a few lines about what stayed with you, if you want to tell us. If someone sent you the link for a playtest, a plain reply there is enough. An unfinished run counts. No form, replay, or exact scene needed.
 
 Stop here for the first playthrough. The rest of this packet contains post-run pressure questions and will train your attention if you read it too early. Helpful later. Poison now. Bureaucracy knows the value of a pre-filled form.
 
@@ -25,7 +25,9 @@ Do not scroll to the named questions yet. Do not reopen the game, compare routes
 
 **1. Free notes.** In a few sentences, tell what stayed with you and roughly how the run unfolded. Where, if anywhere, did you become unsure, impatient, or interested? Your words, not this packet's vocabulary. A blank or uncertain answer is allowed. You do not have to finish the run, locate a weak case, or explain a feeling to report it. Keep this first account unchanged when you answer later questions; add a separate note rather than repairing your memory afterward.
 
-After those notes, record the version if known, device, whether you reached shutdown, and prior exposure: first-ever play, an earlier build, a replay of this build, or design/diagnostic material already read. A renewed run without a new briefing is useful, but a returning player is not a new blind witness.
+Those lines are enough on their own. If you remember an earlier moment when things became hard to follow, say so separately from where you stopped. You don't need to guess whether it made you stop.
+
+If useful and known, add the version, device, whether you reached shutdown, and prior exposure: first-ever play, an earlier build, a replay of this build, or design/diagnostic material already read. A renewed run without a new briefing is useful, but a returning player is not a new blind witness.
 
 **2. Topic-cued recall.** Now, without looking back at cases or reading the named questions below: did a later file connect to something you had handled earlier? If so, describe the earlier choice and what seemed different when it returned. No exact reference number needed. Say what you remember and what you are guessing. If you noticed only a repeated file, say that too. If nothing comes to mind, leave it there.
 
@@ -199,6 +201,8 @@ Those are accounts of play, not diagnoses. Keep the words as given; add context 
 For the designer: if someone reaches for an unexpected action or hesitates after a reply, don't supply a command or a motive. Leave the run and its first account alone. If the episode comes up in follow-up, establish what they tried and what they hoped to accomplish if that's still unclear. Then ask separately, if the account hasn't already answered: “What did you expect to happen if you went ahead?” and “What made you go ahead, try something else, or stop?” Don't name the route, suggest that anything was cleared, or demonstrate the result before asking. On an optional replay, if you ask for a prediction before the action, label the answer and what follows as prompted replay evidence. If the player didn't encounter the episode, or doesn't remember what they expected, leave that unknown.
 
 Check the account against what that case and build actually offered and did. Knowing what would be filed and not wanting to file it is different from believing nothing would be filed. A channel the player understood was withheld is not the same as an offered channel they couldn't find or use. A receipt for a different control is a fault, not the machine tightening its grip. If the record doesn't tell those apart, leave the diagnosis open. An unsupported idea can still be worth supporting; first ask what it would let the operator do, not how to coach them past it.
+
+If the player wants help placing a moment after their free account, show only a short sequence of screens they say they reached. Don't point out a suspected screen or show them what comes next. Keep anything recalled after that cue separate from the first account. Recognizing a screen is not evidence that it made someone leave.
 
 General praise is not a release verdict. Unexplained discomfort is not a demonstrated defect, but it is not an invalid report either.
 

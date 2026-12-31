@@ -779,6 +779,21 @@ Completed 2026-12-29. The debrief now asks what the operator expected separately
 
 In local desktop Chromium, boot and four closing routes were accelerated; the medical file was played at authored cadence. The first probe had chosen by button position and missed the narrowed condition; the retry selected the actual closing channels. The two inspected captures show the second route still staged beside the refusal of key 3, then the liaison receipt after Enter. The file stayed in processing, and the consequence stayed on screen through a four-second hold. This checks what the machine did, not what a new player believed it would do or why anyone paused. The renewed outside run and shared 1.0.0 decision remain open. No runtime, case, pacing, or VERSION change.
 
+### Current task — 2026-12-31: a run can end before the report begins
+
+**Proactive review:** The December 5 short format and December 29 debrief admit a player who stops, but the only section they are meant to read before playing still says to reach final shutdown and write afterward. The permission to give an unfinished account comes later, on the other side of a stop-reading boundary. The discrepancy is on the page; no one has been shown to turn away because of it. #27 and #28 came from an operator describing reading time and missing consequences, not from a required ending verdict. Neither issue's implementation, nor an author's correct receipt from REF-0063-E, tells us what an outside player who stops understood. No newer outside gameplay account, open issue, PR, or coding hint surfaced. The joint release decision stays open.
+
+**Autoprompt:** Fix the invitation, not the terminal. Give somebody who closes the tab permission to reply in the same conversation with their own words, even if they can't place the problem. Keep the one-sitting request as a target. If they do name an obstacle, leave room for it to have begun before they stopped. Don't ask them to take notes while playing, restart, sign into a form, or solve our diagnosis. Treat cue-assisted scene recognition as such, never as the cause of an exit. Stop after the packet repair and one played boundary check.
+
+**Reference:** Jesse Schell, *The Art of Game Design*, chapter 25, “Good Games Are Created Through Playtesting” (digital chapter 27). Taking notes or prompting during a run can change it; asking afterward can tax recall. A scene cue belongs after a free account, if it is useful at all. The proposed in-game bookmark has no demonstrated advantage over a post-run cue or a plain reply.
+
+- [x] Align the invitation above the spoiler boundary with the existing free account: stopping counts, a plain reply where invited is enough, and cues or fields are optional.
+- [x] Verify a played route can be left without filing it, and keep that observation separate from any account of why a player might stop. Keep the form, game, VERSION, and release gate unchanged.
+
+Completed 2026-12-31. The cold invitation now says an unfinished run and a plain reply are enough. Optional context and later cues stay after the free account; a remembered earlier snag is not automatically the reason for stopping. No new field, reporting feature, in-game bookmark, or replay requirement.
+
+Desktop Chromium, original cadence: played the opening to REF-0041-A and staged route 2. After four seconds the option was still focused and the case record had not changed; the capture shows the draft and no receipt. Leaving the document and returning opened the unpowered machine with no case or draft. The first probe inspected the wrong element; the corrected run checked the terminal itself. That is a check of what the machine leaves behind, not an observation of why anyone stops or whether the invitation improves reports. Version 0.4.0, the renewed outside run, and the shared 1.0.0 decision are unchanged.
+
 ## Notes
 - Cases should feel mundane before they feel sinister
 - The compliance mechanic should never be explained in-game
