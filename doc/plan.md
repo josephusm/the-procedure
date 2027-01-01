@@ -794,6 +794,25 @@ Completed 2026-12-31. The cold invitation now says an unfinished run and a plain
 
 Desktop Chromium, original cadence: played the opening to REF-0041-A and staged route 2. After four seconds the option was still focused and the case record had not changed; the capture shows the draft and no receipt. Leaving the document and returning opened the unpowered machine with no case or draft. The first probe inspected the wrong element; the corrected run checked the terminal itself. That is a check of what the machine leaves behind, not an observation of why anyone stops or whether the invitation improves reports. Version 0.4.0, the renewed outside run, and the shared 1.0.0 decision are unchanged.
 
+### Current task — 2027-01-01: keep what the replay was not sent to find
+
+**Proactive review:** The December 31 packet lets a player stop and reply in their own words. It already labels a prediction solicited in replay as prompted evidence. It does not say where to keep a question the tester volunteers about something other than the replay target. The long format separates the first account from later answers, but not a check's result from a new lead encountered along the way. #27 and #28 began as partial observations about reading and recurrence; clean controls or an implemented return never made those observations redundant. No newer direct gameplay report, open issue, PR, or coding hint surfaced. This is a hole in the debrief, not evidence that the game or the existing reply channel failed.
+
+**Autoprompt:** Give the person reviewing a targeted retry a place to keep what they did not ask for. If the receipt holds but the player asks about an earlier control, keep the hold result and the question side by side, with the assigned task and any answer that changed what the player knew. Don't count a replay question as spontaneous first-run evidence or as a failed hold. Don't make the player fill in fields, add a reporting channel, or treat an easier reply as freer dissent. Work behind the spoiler boundary. Use one played hold and a clearly invented mixed report to check that the rule actually separates the two; leave the outside run and shared release decision open.
+
+**Reference:** Richard Rouse, *Game Design Theory and Practice*, “Playtesting,” “Guided and Unguided Testing” (print chapter 25; digital chapter 20): a directed test can check revised work, and a report outside its remit should still be kept for later investigation. Jesse Schell's cueing distinction already governs the first account; this task is about what gets kept once a replay is underway.
+
+- [x] Give the designer a clear way to keep an unsolicited clarification or obstacle from a targeted replay without turning it into the target result, a first-run result, or a diagnosis.
+- [x] Play one authored-cadence confirmation and hold. Check the debrief on an explicitly invented report that combines a passed hold with a separate control question. Keep the cold invitation, game, form, VERSION, and shared release gate unchanged.
+
+Completed 2027-01-01. The debrief now tells the designer to preserve both results, with the replay assignment, the player's wording, and any intervention kept in order. The player has no new reporting step.
+
+Desktop Chromium, authored cadence: at REF-0041-A, key 2 staged Community Relations and Enter produced its liaison receipt. The full receipt and `CONTINUE QUEUE` held for four seconds; an explicit click advanced to REF-0044-B, with three routes visible. The first browser invocation reached and captured the held receipt but timed out before the second-file check finished. The retry completed both checks. This was an author-side hold check, not a cold account.
+
+**Invented mixed report, not player evidence:** Assigned: check whether the liaison receipt waits for continuation. Report: “It stayed. On the missing-person file, does typing a number send it already?” Record the hold as passed. Keep the question separately at REF-0044-B with the assignment that brought the tester there. If the designer explains staging, keep that answer separate; behavior after the explanation cannot establish what the player knew before it. The question is a lead about an expectation, not a failed hold, a demonstrated control defect, or a cold-run finding. This example tests the debrief rule, not the prevalence of that confusion.
+
+The cold invitation, game, form, VERSION, renewed outside run, and shared 1.0.0 decision are unchanged.
+
 ## Notes
 - Cases should feel mundane before they feel sinister
 - The compliance mechanic should never be explained in-game

@@ -204,6 +204,8 @@ Check the account against what that case and build actually offered and did. Kno
 
 If the player wants help placing a moment after their free account, show only a short sequence of screens they say they reached. Don't point out a suspected screen or show them what comes next. Keep anything recalled after that cue separate from the first account. Recognizing a screen is not evidence that it made someone leave.
 
+For the designer: a targeted replay can pass and still tell you what to look at next. Keep the assigned check and its result separate from any unasked-for question or difficulty the player raises along the way. Note what you asked them to try, where the new point came up (if known), the player's own words, and what you answered or showed, if anything. Preserve what they said before that answer; anything after it is aided. If it can wait, answer after the check rather than coaching the run. Keep the new point as a lead to check, not as a failed replay target, a confirmed defect, or evidence that it would have surfaced in a cold run. This is the designer's note to keep, not a second form for the player. Don't publish a private reply without permission.
+
 General praise is not a release verdict. Unexplained discomfort is not a demonstrated defect, but it is not an invalid report either.
 
 ---
